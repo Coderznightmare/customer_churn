@@ -1,0 +1,45 @@
+project:
+  name: customer_churn
+  version: v1.0
+
+data:
+  raw_path: data/raw/telecom_churn_sample.csv
+  processed_dir: data/processed
+  processed_filename: churn_processed.parquet
+  target: Churn
+
+storage:
+  backend: local  # local | s3 | gcs
+  s3:
+    bucket: your-bucket
+    prefix: churn/
+    aws_profile: default
+  gcs:
+    bucket: your-bucket
+    prefix: churn/
+
+database:
+  load_to_postgres: false
+  uri: postgresql+psycopg2://airflow:airflow@postgres:5432/airflow
+  table: churn_processed
+
+training:
+  test_size: 0.15
+  val_size: 0.15
+  random_state: 42
+  models: [logreg, random_forest, xgboost]
+  n_trials: 20
+  threshold: 0.5
+
+features:
+  numerical: [tenure, MonthlyCharges, TotalCharges]
+  categorical: [
+    gender, SeniorCitizen, Partner, Dependents,
+    PhoneService, MultipleLines, InternetService, OnlineSecurity,
+    OnlineBackup, DeviceProtection, TechSupport, StreamingTV,
+    StreamingMovies, Contract, PaperlessBilling, PaymentMethod
+  ]
+
+monitoring:
+  log_predictions: reports/predictions_log.csv
+  drift_features: [tenure, MonthlyCharges]

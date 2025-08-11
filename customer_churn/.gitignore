@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+*.coverage
+
+# Virtual envs
+.venv/
+venv/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data & artifacts
+data/processed/*.parquet
+models/*.joblib
+reports/predictions_log.csv
+
+# Logs & misc
+*.log
+
+

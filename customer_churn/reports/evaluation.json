@@ -1,0 +1,22 @@
+{
+  "roc_auc": 0.0,
+  "precision": 0.0,
+  "recall": 0.0,
+  "f1": 0.0,
+  "confusion_matrix": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      0
+    ]
+  ],
+  "best_model": "logreg",
+  "best_params": {
+    "C": 0.0026814432707282015,
+    "penalty": "l2",
+    "solver": "lbfgs"
+  }
+}
